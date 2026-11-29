@@ -2120,7 +2120,7 @@ void handle_precedence(Instrx *temp)
     }
     else if ((parent_ptr->base_instrx != NULL) && (NULL == parent_ptr->base_instrx->unit)
              && !has_precedence(temp->oper, parent_ptr->base_instrx->oper)
-             && (precedences[temp->oper] > 0))
+             && ((precedences[temp->oper] > 0) || (NO_OPER == temp->oper)))
     {
         handle_last_instrx();
         while ((parent_ptr->base_instrx != NULL) && (NULL == parent_ptr->base_instrx->unit)

@@ -52,19 +52,19 @@ WriteNF:{
 		;:{
 			buff:bytes.48
 			it:@CIter::@buff
-			it = {it+40}
-			it.el = {in%10+48}
-			in = {in/10}
-			it = {it-1}
+			it = it + 40
+			it.el = in % 10 + 48
+			in = in / 10
+			it = it - 1
 			size:int = 1
 			
 			{in > 0}?*{
-				it.el = {in%10+48}
-				in = {in/10}
-				it = {it-1}
-				size = {size+1}
+				it.el = in % 10 + 48
+				in = in / 10
+				it = it - 1
+				size = size + 1
 			}
-			data = {it+1}
+			data = it + 1
 			data.count = size
 			;
 		}
@@ -115,8 +115,8 @@ std_list_implm:`
 		{remaining > 0}?*{
 			mbr:@_io.0 = it.el
 			mbr.{f}
-			it = {it+8}
-			remaining = {remaining-1}
+			it = it + 8
+			remaining = remaining - 1
 		}
 	}
 `
@@ -129,8 +129,8 @@ BufferList:\{_io.return:{
 		it.el = el
 	}
         addFn=@{
-	        set.{at = count el = in ;}
-		count = {count + 1}
+	        set.{at=count el=in ;}
+		count = count + 1
 	}
 	setBuffer:{
 		in:bytes
@@ -172,9 +172,9 @@ memCpy:{from:bytes to:bytes ;:{
         num:int = from.count
         {num > 0}?*{
                 toPtr.el = fromPtr.el
-                fromPtr = {fromPtr+1}
-                toPtr = {toPtr+1}
-                num = {num-1}
+                fromPtr = fromPtr + 1
+                toPtr = toPtr + 1
+                num = num - 1
         }
 }}
 
@@ -191,7 +191,7 @@ BufferString:{
 	        :WriteNF
 	        fn=@{
 	                memCpy.{to={b+b.count} from=data ;}
-	                b.count = {b.count + data.count}
+	                b.count = b.count + data.count
 	        }
 	}
 }
@@ -228,7 +228,7 @@ MasterBufferList:\{_io.return:{
                         end=count
                         do=@{
                                 ptr.{f}
-                                ptr = {ptr+_mem_size_of::_io.0}
+                                ptr = ptr + _mem_size_of::_io.0
                         } ;
                 }
         }
@@ -236,7 +236,7 @@ MasterBufferList:\{_io.return:{
         emplaceFn=@{
                 ptr:@_io.0 = {b+{count*_mem_size_of::_io.0}}
 		ptr.{_init f}
-		count = {count+1}
+		count = count + 1
         }
         setBuffer:{
 		buf:bytes
@@ -266,7 +266,7 @@ for:{
         ;:{
                 {i < end}?*{
                         do
-                        i = {i+step}
+                        i = i + step
                 }
         }
 }
