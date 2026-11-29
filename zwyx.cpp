@@ -165,10 +165,10 @@ struct Unit
 string basic_unit_names[] = {"none", "", "", "int", "", "method", "", "", "bytes", "", "", "_io",
                               "_arg", "_init", "_import", "", "_asm", "_mem_size_of", "", "", ""};
 
-int precedences[] = {0, 0, 0, 0, 2, 5, 6, 7, 5, 0, 6, 0, 2, 1, 7, 7, 5, 5, 5, 5, 4, 3, 0, 0, 0, 0, 0};
+int precedences[] = {0, 1, 0, 0, 2, 5, 6, 7, 5, 0, 6, 0, 2, 1, 7, 7, 5, 5, 5, 5, 4, 3, 0, 0, 0, 0, 0};
 
 string operators[] = {"", "=", ":", ".", "?", "==", "+", "/", "!=", "!", "-", "", "^", "?*", "*", "%", 
-                ">=", "<=", ">", "<", "&", "|", ":", ".+", ".-", "..", "::"};
+                ">=", "<=", ">", "<", "&", "|", "", "", "", "", "::"};
 
 Error errors[MAX_ERRORS];
 int num_errors;
@@ -904,7 +904,9 @@ void handle_math_oper(Instrx *instrx)
 bool is_default_instrx(Instrx *instrx)
 {
     return ((INSERTION == instrx->oper) || (NO_OPER == instrx->oper) || (SUBUNIT == instrx->oper)
-           || (WHILE == instrx->oper) || (ELSE == instrx->oper) || (BRANCH == instrx->oper));
+           || (INSERTION_2 == instrx->oper) || (WHILE == instrx->oper) 
+           || (ELSE == instrx->oper)
+           || (BRANCH == instrx->oper));
 }
 
 void initialize_unit(Instrx *instrx)
@@ -1825,7 +1827,7 @@ bool check_types(Instrx* src, Instrx* dst)
     {
         if (src->is_ptr)
         {
-            if (src->oper != INSERTION)
+            if ((src->oper != INSERTION) && (src->oper != INSERTION_2))
             {
                 return false;
             }
@@ -1844,7 +1846,7 @@ bool check_types(Instrx* src, Instrx* dst)
     
     int dstt = in_unit(dst->unit)->type;
     int srct = in_unit(src->unit)->type;
-    if (src->oper != INSERTION)
+    if ((src->oper != INSERTION) && (src->oper != INSERTION_2))
     {
         if (((srct != INT_CONST) && (srct != INT) && (srct != METHOD_PTR)) || (src->is_ptr))
         {
@@ -1908,7 +1910,7 @@ void handle_last_instrx()
         }
         else if ((INT_CONST == instrx->unit->type) && (INSERTION == new_instrx.oper))
         {
-            set_error(INVALID_USE_OF_OPER, instrx->unit_line, ":");
+            set_error(INVALID_USE_OF_OPER, instrx->unit_line, "=");
         }
         else if (instrx->unit->type != DEF_NONE)
         {
@@ -1923,7 +1925,8 @@ void handle_last_instrx()
                 handle_compile_time_method(instrx, NULL);
                 return;
             }
-            if ((INSERTION == instrx->oper) && is_comptime_method(second_last_instrx->unit))
+            if (((INSERTION == instrx->oper) || (INSERTION_2 == instrx->oper))
+                && is_comptime_method(second_last_instrx->unit))
             {
                 handle_compile_time_method(second_last_instrx, instrx);
                 instrx = parent_ptr->instrxs.back();
@@ -2171,9 +2174,9 @@ void handle_new_instrx()
         Instrx *temp = new Instrx(new_instrx);
         handle_precedence(temp);
         
-        if (INSERTION_2 == new_instrx.oper)
+        if ((parent_ptr->instrxs.size() > 0) && (INSERTION_2 == parent_ptr->instrxs.back()->oper))
         {
-            temp->oper = INSERTION;
+            parent_ptr->instrxs.back()->oper = INSERTION;
         }
         
         if    ((INSERTION == new_instrx.oper) || (INSERTION_2 == new_instrx.oper)
@@ -2210,6 +2213,11 @@ void handle_unit(Unit *unit)
 
 void handle_end_superunit()
 {
+    if ((parent_ptr->instrxs.size() > 0) && (INSERTION_2 == parent_ptr->instrxs.back()->oper))
+    {
+        parent_ptr->instrxs.back()->oper = INSERTION;
+    }
+    
     while ((parent_ptr->base_instrx != NULL) && (NULL == parent_ptr->base_instrx->unit))
     {
         handle_last_instrx();
