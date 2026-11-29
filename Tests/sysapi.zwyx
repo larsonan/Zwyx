@@ -1,16 +1,16 @@
-_systemNF~{
-	rax~int
-	rdx~int
-	rdi~int
-	rsi~int
-	r8~int
-	r9~int
-	r10~int
+_systemNF:{
+	rax:int
+	rdx:int
+	rdi:int
+	rsi:int
+	r8:int
+	r9:int
+	r10:int
 	
-	;~{0 }
+	;:{0 }
 }
 
-_systemNF.;~{
+_systemNF.;:{
 _asm::`
 mov	rax,	[rbx+0]
 mov	rdx,	[rbx+8]

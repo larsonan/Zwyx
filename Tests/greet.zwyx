@@ -1,20 +1,20 @@
 _import::"utilities_lib"
 
 
-Greeter~{
-        name~BufferString
-        greet~{
-                ;~{
+Greeter:{
+        name:BufferString
+        greet:{
+                ;:{
                         print.{s::"Hello, " s::name c::"!" endl}
                 }
         }
 }
 
-;~{
-        greeter~Greeter
+;:{
+        greeter:Greeter
         print::"What is your name? "
-        buff~bytes.20
-        ch~int = 0
+        buff:bytes.20
+        ch:int = 0
         greeter.name.{
                 setBuffer::@buff
                 ch = getChar

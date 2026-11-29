@@ -4,47 +4,47 @@
 _import::"utilities_lib"
 
 
-Board~{
-        data~bytes.9
-        cell~{
-                r~int
-                c~int
-                symbol~{
-                        v~int
-                        is~{
-                                ;~{
-                                        p~@CIter = @data
+Board:{
+        data:bytes.9
+        cell:{
+                r:int
+                c:int
+                symbol:{
+                        v:int
+                        is:{
+                                ;:{
+                                        p:@CIter = @data
                                         p = {p+c+{r*3}}
-                                        t~int = 0
+                                        t:int = 0
                                         t
                                         p.el == v
                                 }
                         }
-                        set~{
-                                ;~{
-                                        p~@CIter = @data
+                        set:{
+                                ;:{
+                                        p:@CIter = @data
                                         p = {p+c+{r*3}}
                                         p.el = v
                                 }
                         }
                 }
-                X~{
-                        ~symbol
+                X:{
+                        :symbol
                         v="X"
                 }
-                O~{
-                        ~symbol
+                O:{
+                        :symbol
                         v="O"
                 }
-                EMPTY~{
-                        ~symbol
+                EMPTY:{
+                        :symbol
                         v="."
                 }
         }
-        setup~{
-                ;~{
-                        p~@CIter = @data
-                        c~int = 46
+        setup:{
+                ;:{
+                        p:@CIter = @data
+                        c:int = 46
                         for.{
                                 end=9
                                 do=@{
@@ -54,9 +54,9 @@ Board~{
                         }
                 }
         }
-        printBoard~{
-                ;~{
-                        p~@CIter = @data
+        printBoard:{
+                ;:{
+                        p:@CIter = @data
                         for.{
                                 end=9
                                 do=@{
@@ -71,33 +71,33 @@ Board~{
         }
 }
 
-GameState~{
-        ~Enum
-        DEFAULT~{~op op_val=0}
-        TIE~{~op op_val=1}
-        WON~{~op op_val=2}
+GameState:{
+        :Enum
+        DEFAULT:{:op op_val=0}
+        TIE:{:op op_val=1}
+        WON:{:op op_val=2}
 }
 
-Game~{
-        board~Board
-        state~GameState
-        r~int
-        c~int
-        stateFn~;
-        start~;
-        center~;
-        top_or_bottom~;
-        side~;
-        opposite~;
-        lower_left~;
-        upper_right~;
-        side_2~;
-        top_or_bottom_2~;
-        lower_left_2~;
-        upper_right_2~;
-        opposite_2~;
-        center_2~;
-        center_3~;
+Game:{
+        board:Board
+        state:GameState
+        r:int
+        c:int
+        stateFn:;
+        start:;
+        center:;
+        top_or_bottom:;
+        side:;
+        opposite:;
+        lower_left:;
+        upper_right:;
+        side_2:;
+        top_or_bottom_2:;
+        lower_left_2:;
+        upper_right_2:;
+        opposite_2:;
+        center_2:;
+        center_3:;
         start=@{
                 {{r == 1} & {c == 1}}  ? { r=0 c=1 stateFn=center }
                 ^{r == 1}              ? { r=1 c=1 stateFn=side }
@@ -160,7 +160,7 @@ Game~{
         }
 }
 
-;~{
+;:{
         Game.{
                 board.{setup cell.{$.r=0 $.c=0 X.set}}
                 state.DEFAULT.set
@@ -168,12 +168,12 @@ Game~{
                 {state.DEFAULT.is}?*{
                         board.printBoard
                         print::"Enter move (Row,Column):"
-                        RInput~int = getChar
-                        newChar~int = getChar
+                        RInput:int = getChar
+                        newChar:int = getChar
                         {newChar == ","}?{
                                 newChar = getChar
                         }
-                        CInput~int = newChar
+                        CInput:int = newChar
                         {newChar != 10}?*{
                                 newChar = getChar
                         }

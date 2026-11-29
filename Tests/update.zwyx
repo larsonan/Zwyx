@@ -6,11 +6,11 @@
 _import::"utilities_lib"
 
 
-give_bank_update~{
-	write~@WriteNF
-	amount~int
-	intro_text~BufferString
-	;~{
+give_bank_update:{
+	write:@WriteNF
+	amount:int
+	intro_text:BufferString
+	;:{
 		write.{s::intro_text s::". You have $" d::amount s::" in the bank." endl}
 	}
 }
@@ -18,9 +18,9 @@ give_bank_update~{
 
 
 
-increase_urgency~{
-	in~BufferString
-	;~{
+increase_urgency:{
+	in:BufferString
+	;:{
 	        for.{
 	                end=in.count
 	                do=@{
@@ -32,13 +32,13 @@ increase_urgency~{
 	}
 }
 
-;~{
+;:{
         print.{give_bank_update.{write=@$.2 amount=500 intro_text="Attention" ;}}
         
-        buff~bytes.50
+        buff:bytes.50
         BufferString.{
 	        setBuffer::@buff
-	        writer~write
+	        writer:write
 	        give_bank_update.{write=@writer amount=5 intro_text="Warning" ;}
 	        increase_urgency::$
 	        print.s::$
