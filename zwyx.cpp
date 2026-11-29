@@ -1738,6 +1738,8 @@ void handle_in(Instrx* instrx)
 {
     handle_instantiation(instrx);
     parent_ptr->in_unit = instrx->unit;
+    
+    handle_define_statement(instrx->unit, instrx->unit);
 }
 
 void handle_asm(Instrx* instrx)
@@ -1959,20 +1961,6 @@ void handle_last_instrx()
                     set_error(INVALID_USE_OF_OPER, instrx->unit_line, operators[instrx->oper]);
                 }
                 handle_instantiation(instrx);
-                if ((DEFINE == instrx->oper) && (second_last_instrx != NULL) && (second_last_instrx->unit != NULL)
-                    && (COMPTIME_METHOD == second_last_instrx->unit->type))
-                {
-                    if ("::" == second_last_instrx->unit->str)
-                    {
-	                parent_ptr->in_unit = instrx->unit;
-                        delete(second_last_instrx->unit);
-                        delete(second_last_instrx);
-                        parent_ptr->instrxs.pop_back();
-                        parent_ptr->instrxs.pop_back();
-                        parent_ptr->instrxs.push_back(instrx);
-                        second_last_instrx = get_second_last_instrx();
-                    }
-                }
                 if ((DEFINE == instrx->oper) && (!is_comptime_method(instrx->unit)
                     || ((new_instrx.oper != INSERTION) && (new_instrx.oper != INSERTION_2))))
                 {
