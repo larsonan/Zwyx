@@ -1921,6 +1921,10 @@ void handle_last_instrx()
                 handle_base_no_index(instrx);
             }
             Instrx* second_last_instrx = get_second_last_instrx();
+            if ((DEFINE == instrx->oper) && instrx->unit->mem_base && (NULL == second_last_instrx))
+            {
+                return;
+            }
             if (is_comptime_method(instrx->unit) && (new_instrx.oper != INSERTION_2)
                 && (new_instrx.oper != INSERTION) && (instrx->unit->name != ""))
             {
