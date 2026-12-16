@@ -2110,11 +2110,13 @@ void handle_precedence(Instrx *temp)
 {
     if ((parent_ptr->instrxs.size() > 0) && has_precedence(new_instrx.oper, parent_ptr->instrxs.back()->oper))
     {
-        Instrx *first = new Instrx(*(parent_ptr->instrxs.back()));
+        Instrx *first = parent_ptr->instrxs.back();
         int first_oper = first->oper;
         new_instrx.oper = first_oper;
         first->oper = NO_OPER;
         parent_ptr->instrxs.pop_back();
+        new_instrx.is_ptr = 0;
+        new_instrx.base_level = 0;
         handle_new_superunit();
         parent_ptr->base_instrx = new Instrx();
         parent_ptr->base_instrx->unit = NULL;
